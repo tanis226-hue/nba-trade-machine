@@ -2,9 +2,9 @@
 
 A trade playground for NBA fans: build 2–7 team proposals, move players and picks, inspect cap consequences, and understand why a deal needs changes.
 
-[Trade builder](https://nbatm.zldagroup.com/) · [Contracts portal](https://nbatm.zldagroup.com/contracts) · [Release readiness](docs/RELEASE_READINESS.md)
+[Trade builder](https://nbatmz.netlify.app/) · [Contracts portal](https://nbatmz.netlify.app/contracts) · [Release readiness](docs/RELEASE_READINESS.md)
 
-The November 2, 2026 production release is live. Try a [saved Boston–Dallas proposal](https://nbatm.zldagroup.com/trade/pa974oWnxs), then open it in the editor to build your own variation. The engine checks the inputs it receives; incomplete roster history and pick conditions limit its conclusions. See the release record for the deployed commit, validation and data provenance.
+The November 2, 2026 production release is live. Try a [saved Boston–Dallas proposal](https://nbatmz.netlify.app/trade/pa974oWnxs), then open it in the editor to build your own variation. The engine checks the inputs it receives; incomplete roster history and pick conditions limit its conclusions. See the release record for the deployed commit, validation and data provenance.
 
 ## Run a demo
 

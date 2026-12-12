@@ -17,7 +17,7 @@ const body = Bricolage_Grotesque({ subsets: ["latin"], variable: "--ff-body" });
 const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--ff-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nbatm.zldagroup.com"),
+  metadataBase: new URL("https://nbatmz.netlify.app"),
   title: "NBA Trade Machine - Build and Explore Multi-Team Deals",
   description:
     "Build 2-7 team NBA trades, explore cap consequences, and understand salary-matching and apron checks with cited rule explanations.",
