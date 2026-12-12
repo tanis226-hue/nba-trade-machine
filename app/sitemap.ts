@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getTeams } from "@/lib/data/queries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = "https://nbatm.zldagroup.com";
+  const base = "https://nbatmz.netlify.app";
   const teams = await getTeams();
   return [
     { url: base, changeFrequency: "daily", priority: 1 },

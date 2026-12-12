@@ -4,3 +4,11 @@
 # string) so the app reads the database instead of the local filesystem fallback.
 [build.environment]
   NODE_VERSION = "22"
+
+# The netlify.app address is the public one. The old custom domain stays attached to the
+# site so links already shared (including saved trades) keep resolving.
+[[redirects]]
+  from = "https://nbatm.zldagroup.com/*"
+  to = "https://nbatmz.netlify.app/:splat"
+  status = 301
+  force = true
