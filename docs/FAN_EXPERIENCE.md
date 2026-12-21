@@ -1,6 +1,6 @@
 # Fan experience and contracts portal
 
-The November 2 interface update makes the main fan workflow easier to find: choose teams, route assets, understand the trade check and share a versioned proposal. The contracts portal adds a separate place to compare salaries and understand options before building a deal.
+This record covers the November 2, 2026 interface update. See the [December release notes](RELEASE_READINESS.md#december-20-2026) for roster search, adjustable trade dates, reviewed suggestions and draft sharing. The contracts portal adds a separate place to compare salaries and understand options before building a deal.
 
 ## Interface decisions
 
@@ -12,15 +12,15 @@ The November 2 interface update makes the main fan workflow easier to find: choo
 
 ## Contracts data and scope
 
-The portal reads the same source-dated roster snapshot as the builder. Current coverage is 523 rostered players across 30 teams. It offers URL-backed player/team/position/contract-feature filters, sortable cap-hit years and listed commitments, pagination, option markers, guarantee-status notes and per-player source links. The historical snapshot is labeled as an archive with incomplete point-in-time ownership.
+The portal reads the same source-dated roster snapshot as the builder. The launch snapshot covered 523 rostered players across 30 teams. It offers URL-backed player/team/position/contract-feature filters, sortable cap-hit years and listed commitments, pagination, option markers, guarantee-status notes and per-player source links. The historical snapshot is labeled as an archive with incomplete point-in-time ownership.
 
 SalarySwish public cap sheets supply current contract facts and ESPN supplies roster biographies. Basketball-Reference's contracts page informed the comparison-table workflow; it is a reference, not the portal's live feed.
 
 Listed commitments include options and are not guaranteed-money totals. Missing future amounts are unknown, rather than zero. A two-way $0 figure is a cap charge and does not establish cash earnings. Waived-player dead money, cap holds and unrostered free agents are outside the portal. Future columns retain the selected snapshot's ownership and do not establish free-agency status.
 
-## Verification
+## November 2 verification
 
-All 245 tests in 40 files pass, including new regressions for future-amount sorting, commitments, filters, team removal, direct contracts hydration, historical-board preservation, explicit shared-proposal replacement, compact currency across runtimes and review dialogs escaping a clipped workspace. Lint, TypeScript, structural roster and legacy transaction checks pass. Remote CI also builds and audits the production dependencies.
+All 245 tests in 40 files passed, including new regressions for future-amount sorting, commitments, filters, team removal, direct contracts hydration, historical-board preservation, explicit shared-proposal replacement, compact currency across runtimes and review dialogs escaping a clipped workspace. Lint, TypeScript, structural roster and legacy transaction checks pass. Remote CI also builds and audits the production dependencies.
 
 Post-deploy verification caught a server/browser formatting difference: Node 22 defaulted to `$59.0M` while the browser rendered `$59M`. Compact cap hits now set both fraction bounds explicitly. The same semantic cases pass under Node 22 and Node 24; browser hydration is checked again against the repaired hosted build.
 

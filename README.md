@@ -1,10 +1,12 @@
 # NBA Trade Machine
 
-A trade playground for NBA fans: build 2–7 team proposals, move players and picks, inspect cap consequences, and understand why a deal needs changes.
+[Build a trade](https://nbatmz.netlify.app/) · [Explore contracts](https://nbatmz.netlify.app/contracts) · [Open Boston–Dallas](https://nbatmz.netlify.app/trade/pa974oWnxs) · [Release notes](docs/RELEASE_READINESS.md)
 
-[Trade builder](https://nbatmz.netlify.app/) · [Contracts portal](https://nbatmz.netlify.app/contracts) · [Release readiness](docs/RELEASE_READINESS.md)
+What changes if Boston and Dallas swap Payton Pritchard and Naji Marshall? Open the saved proposal to compare each team's incoming salary, inspect the assumptions and see why the deal passes the modeled checks. Choose **Open in builder** to try a different return.
 
-The November 2, 2026 production release is live. Try a [saved Boston–Dallas proposal](https://nbatmz.netlify.app/trade/pa974oWnxs), then open it in the editor to build your own variation. The engine checks the inputs it receives; incomplete roster history and pick conditions limit its conclusions. See the release record for the deployed commit, validation and data provenance.
+![The saved Boston and Dallas proposal shows each player's destination, opposite net salary changes and the modeled result.](docs/boston-dallas.png)
+
+The [December 20 release](docs/RELEASE_READINESS.md#december-20-2026) adds nickname search, adjustable trade dates, previews of suggested fixes and shareable drafts. You can build proposals for two to seven teams. The engine evaluates the supplied inputs. Missing transaction history and conditional pick rights can change the outcome, and only the league can approve a trade.
 
 ## Run a demo
 
@@ -15,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. With no database variables, the app reads the bundled snapshot. See `.env.example` for optional Neon and Clerk configuration. Never copy production credentials into a demo or CI environment.
+Open [localhost:3000](http://localhost:3000/). With no database variables, the app reads the bundled snapshot. See `.env.example` for optional Neon and Clerk configuration. Never copy production credentials into a demo or CI environment.
 
 ```bash
 npm run verify   # lint, TypeScript, rule tests, structural data and transaction checks
@@ -25,18 +27,19 @@ npm start
 
 CI runs these checks without database/auth secrets. Passing them does not certify the dataset as current or establish complete CBA coverage.
 
-## Fan workflow
+## Build and review a trade
 
-1. Search for two teams and add them to the board.
-2. Find a player with roster search and use “Send to” to choose a destination. Desktop users can also drag with the grip. On phones, switch rosters with the team tabs. Add picks or cash as needed.
-3. Read the blocking finding, the numerical allowance, and the cited rule. Suggestions use the validator's own shortfall; automatic fixes are offered only when the full engine verifies a nonempty resulting deal.
-4. Inspect salary and estimated tax changes. Generate a link to discuss the proposal.
+1. **Add teams.** Search by city, team or abbreviation. On a phone, use the team tabs to switch rosters.
+2. **Find a player.** Search the team's roster by surname or nickname, then use **Send to**. Desktop users can drag with the grip. Open a pick to inspect its original team, rights and conditions before choosing a destination. You can also include cash.
+3. **Try a date.** Open **Change trade date** and choose **Update date** to recheck timing rules with the same roster and salaries. Switch roster years separately to start a new board with that season's data.
+4. **Check the result.** Inspect salary and estimated tax changes. Read any blocking rule and the amount at issue. When a suggested fix is available, review which assets it would remove or reroute before applying it. **Undo** reverses the most recent supported change.
+5. **Share a snapshot.** Choose **Review & Share** to inspect the proposal. **Save & Share** creates a link that preserves the reviewed inputs. Two or more teams can share an unfinished board. A draft with no assets changing teams has no trade verdict.
 
-The board persists in the same browser. Generated links require durable database storage in production; the filesystem store is for local development.
+The working board stays in the same browser. Editing it after sharing leaves the saved link unchanged. Production links require durable database storage. Local development can use the filesystem fallback.
 
 ## Contracts portal
 
-Browse `/contracts` to search rostered player contracts, filter by team, position or contract feature, sort annual cap hits, and inspect option and guarantee notes. Filters and expanded players have shareable URLs. Desktop has a comparison table; phones use expandable player cards. Contracts navigation preserves a working trade, including historical roster years.
+Try [SGA](https://nbatmz.netlify.app/contracts?q=SGA) to find Shai Gilgeous-Alexander. Filter by team, position or contract feature, sort annual cap hits, and inspect option and guarantee notes. Filters and expanded players have shareable URLs. Desktop has a comparison table. Phones use expandable player cards. Contracts navigation preserves a working trade, including historical roster years.
 
 Listed commitments include options and are not guaranteed-money totals. Unlisted future figures remain unknown. Two-way $0 figures are NBA team cap charges, not player earnings. Coverage excludes waived-player dead money, cap holds and unrostered free agents. See [the fan experience design record](docs/FAN_EXPERIENCE.md) for interaction decisions and validation.
 
@@ -61,7 +64,7 @@ The active roster season is 2026–27. Changing roster year starts a new board a
 
 The demo baseline is versioned in `data/seed/{players,contracts}.json`, with hashes and cache timestamps in `data/seed/snapshot.json`. It was promoted from the existing June 2026 scraper cache; July overrides apply afterward. To deliberately replace that baseline after a reviewed scrape, run `npm run snapshot:build`, inspect the diff, and run `npm run verify`. This operation does not fetch data, write the database, or advance the freshness date.
 
-The current refresh pipeline fetches ESPN biographies and throttled SalarySwish cap sheets, builds and audits a complete snapshot, then publishes it in one database write. It never replaces trades, comments or votes. A failed fetch/audit leaves the last published snapshot intact. The [production refresh](https://github.com/tanis226-hue/nba-trade-machine/actions/runs/41503480755) succeeded on November 2 with 30 teams, 523 players and 449 reported draft rights. Repository Actions reads the configured NBA database URL secret.
+The current refresh pipeline fetches ESPN biographies and throttled SalarySwish cap sheets, builds and audits a complete snapshot, then publishes it in one database write. It never replaces trades, comments or votes. A failed fetch/audit leaves the last published snapshot intact. The [launch refresh](https://github.com/tanis226-hue/nba-trade-machine/actions/runs/41503480755) succeeded on November 2 with 30 teams, 523 players and 449 reported draft rights. Repository Actions reads the configured NBA database URL secret.
 
 For Actions verification, manual `refresh-data` dispatch defaults to the isolated database (`NBA_LAUNCH_DATABASE_URL`), with no fallback to production credentials. Select `production` explicitly from `main` for a production refresh; schedules on `main` use the production database secret. Each successful audit uploads the exact public snapshot as a short-lived artifact.
 

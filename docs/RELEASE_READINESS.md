@@ -1,20 +1,39 @@
-# Release readiness — November 2, 2026
+# NBA Trade Machine release notes
 
-The release supports a fan building a multi-team proposal, understanding a blocker, correcting it and sharing a versioned result without an account.
+## December 20, 2026
 
-## Production launch record
+The public site is [nbatmz.netlify.app](https://nbatmz.netlify.app/). [PR #26](https://github.com/tanis226-hue/nba-trade-machine/pull/26) shipped [`e0011ae`](https://github.com/tanis226-hue/nba-trade-machine/commit/e0011ae6e360d1c5595d2927490a8a92e2cf69ab) on top of [PR #27](https://github.com/tanis226-hue/nba-trade-machine/pull/27), which moved the public address to Netlify. The [Netlify configuration](../netlify.toml) redirects requests from `nbatm.zldagroup.com` to the same path on the new domain, including previously shared trade slugs.
 
-Released November 2, 2026 at 14:06 EST (19:06 UTC) on [nbatm.zldagroup.com](https://nbatm.zldagroup.com/). [PR #20](https://github.com/tanis226-hue/nba-trade-machine/pull/20) shipped the release; [PR #21](https://github.com/tanis226-hue/nba-trade-machine/pull/21) repaired legacy saved-board reads and custom-domain sharing.
+- Search individual rosters and the [contracts portal](https://nbatmz.netlify.app/contracts) with nicknames, initials and unaccented names. Open a pick to read reported conditions and inspect where it would go.
+- Change the trade date without replacing the roster snapshot. A warning appears when the date is outside the selected roster year. Changing the date rechecks timing rules with the same salaries and assumptions.
+- Review the exact removals and destination changes in a suggested fix before applying it. A preview becomes stale if the underlying proposal changes.
+- Save a starting board with two or more teams, even before moving an asset. The saved page distinguishes an unfinished draft from a checked trade. Completed proposals preserve the reviewed inputs and assumptions for later inspection.
+
+This release updated the application and trade payload validation. It required no SQL migration or roster publication. The date of a software release does not establish the age of the data. Inspect the snapshot version alongside any saved result.
+
+### Read-only checks
+
+| Open | What to look for |
+| --- | --- |
+| [Boston–Dallas proposal](https://nbatmz.netlify.app/trade/pa974oWnxs) | The November 2 trade date, **Saved inputs & assumptions**, Pritchard and Marshall moving in opposite directions, and **Passes modeled checks**. |
+| [Contracts search for SGA](https://nbatmz.netlify.app/contracts?q=SGA) | Shai Gilgeous-Alexander appears in the filtered roster. |
+| [Trade builder](https://nbatmz.netlify.app/) | In a fresh browser profile, add Boston and Dallas. Check **Search BOS roster** and **Change trade date**. Open **Review & Share** to inspect the draft, then choose **Cancel** to avoid saving it. |
+
+## November 2, 2026 launch record
+
+These figures and validation results describe the original launch. Subsequent releases changed the public domain, trade review and rules for saving a draft.
+
+Released November 2, 2026 at 14:06 EST (19:06 UTC) on `nbatm.zldagroup.com`. [PR #20](https://github.com/tanis226-hue/nba-trade-machine/pull/20) shipped the release; [PR #21](https://github.com/tanis226-hue/nba-trade-machine/pull/21) repaired legacy saved-board reads and custom-domain sharing.
 
 - Deployed application commit: `5d8dee1f26c32e2ed4594bc697020e599b5c4b23`. Netlify production deploy: `6ae8df1494638bc462d725b4`, ready with no build error. This record may be updated by later documentation-only commits.
 - [Release CI](https://github.com/tanis226-hue/nba-trade-machine/actions/runs/41506747318) passed for that exact commit: 228 tests in 37 files, lint, TypeScript, structural data/transaction checks, production build and production dependency audit.
 - Approved additive migrations 0010/0011 are applied. [Production refresh](https://github.com/tanis226-hue/nba-trade-machine/actions/runs/41503480755) succeeded in 1m58s, fetching both public sources, auditing all 30 teams and atomically publishing `f3ed2313191f3252`. Source retrieval: 18:45 UTC; import: 18:46 UTC. Database readback: 523 players and 449 reported draft rights. The bundled fallback remains the separately audited `cfa377fb73b4a579`.
-- All three pre-existing share links still return successfully. Untouched legacy boards display “No trade verdict yet”; obsolete sign-and-trade matching metadata is opened with a review note and recalculated. New writes still require an actual multi-team move.
-- [Live Boston–Dallas example](https://nbatm.zldagroup.com/trade/pa974oWnxs): Payton Pritchard for Naji Marshall. Created through Review & Share on the custom domain, reopened in a separate tab and independent HTTP request, then reopened in the editor with both routes preserved. Database readback confirms 35 assets, two moved players, rules `2026-11-02.3` and data `f3ed2313191f3252`. The saved result passes modeled checks.
+- All three pre-existing share links returned successfully at launch. Untouched legacy boards display “No trade verdict yet”; obsolete sign-and-trade matching metadata is opened with a review note and recalculated. At launch, new writes required an actual multi-team move. PR #26 added support for sharing an unfinished board.
+- [Live Boston–Dallas example](https://nbatmz.netlify.app/trade/pa974oWnxs): Payton Pritchard for Naji Marshall. Created through Review & Share on the custom domain, reopened in a separate tab and independent HTTP request, then reopened in the editor with both routes preserved. Database readback confirms 35 assets, two moved players, rules `2026-11-02.3` and data `f3ed2313191f3252`. The saved result passes modeled checks.
 - Original 3 trades, 1 comment and 1 vote were preserved; the one live example brings trades to 4. No production test comments or votes were posted. Production write-limit buckets are database-backed and do not use the local fallback identity.
-- Pre-launch rollback snapshot: `approved-launch-2026-11-02` / `snap-nameless-breeze-aptz5uvb`, created 18:43 UTC, expires November 9 at 19:00 UTC. Retain the previous deployment for code rollback.
+- Pre-launch rollback snapshot: `approved-launch-2026-11-02` / `snap-nameless-breeze-aptz5uvb`, created 18:43 UTC, with expiration scheduled for November 9 at 19:00 UTC.
 
-## Release changes
+### Launch changes
 
 - Official 2026–27 cap and deadline; indexed matching, cash and tax schedules with CBA worked-example regression coverage.
 - Exact correction shortfalls, a bounded automatic-fix search that returns only nonempty full-engine-valid proposals, and blocking findings when a rule fails.
@@ -24,9 +43,9 @@ Released November 2, 2026 at 14:06 EST (19:06 UTC) on [nbatm.zldagroup.com](http
 - JSON/schema/body limits, same-origin writes, database-backed throttling, vote deduplication, bounded comments and safe error handling. Production filesystem persistence is disabled.
 - Shared results preserve server-generated rules/data/date/verdict snapshots. Review & Share only reports success after durable storage; failed saves remain retryable.
 - Atomic snapshot publication with monotonic source timestamps. Fetch/build/audit failures retain the previous version; refresh does not replace trades or community data. Team detail pages read the current snapshot at request time.
-- Next.js 16.4.4 and compatible dependency fixes; production audit reports zero vulnerabilities. Development ESLint dependencies retain moderate advisories; no forced incompatible downgrade was applied.
+- Next.js 16.4.4 and compatible dependency fixes; the launch audit reported zero production vulnerabilities. Development ESLint dependencies retained moderate advisories. No forced incompatible downgrade was applied.
 
-## Validation
+### Launch validation
 
 - 228 tests across 37 files are covered by the release verification, including failed-save behavior, production/preview origin configuration, legacy saved-board reads, hosted client isolation, versioned sharing, source conflicts, active/dead salary separation, draft-rights ownership and same-year Stepien holdings. Lint, TypeScript, structural data audit and legacy transaction consistency checks pass.
 - Production build passes. Clerk's required middleware convention remains, with a Next deprecation warning; Google font fallback is configured explicitly.
