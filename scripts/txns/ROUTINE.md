@@ -5,9 +5,8 @@ Cadence: **daily during the offseason** (late June - September), **weekly in-sea
 
 ---
 
-You are maintaining the data for the NBA Trade Machine at
-`c:\Users\tanis\Documents\GitHub\ZLDA Labs\nba-trade-machine`. Keep the rosters and the
-freshness feed current. Work on a branch, not `main`.
+Start in the root of the NBA Trade Machine repository. Keep the rosters and the
+freshness feed current. Create a branch for each update.
 
 1. **Find the window.** Read `DATA_AS_OF` in `lib/data/freshness.ts`. That is the last date we
    curated; today is the end of the window.

@@ -56,3 +56,20 @@ home2.html
 share.html
 .gstack/
 shots/
+
+# Private files and local tooling
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.log
+.claude/
+.codex/
+test-results/
+playwright-report/
